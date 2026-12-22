@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Heart, Scale, Star, MessageCircleMore, ShoppingCart } from 'lucide-react'
-import { useShop, remaining } from '../../store/shop'
+import { makeItem, remaining } from '../../utils/cart'
+import { useShop } from '../../store/shop'
 import Quantity from '../CartItem/Quantity'
 import './ProductCard.scss'
 
@@ -23,14 +24,8 @@ export default function ProductCard({ product, options }) {
   const [grind, setGrind] = useState(saved?.grind || grinds[0] || '')
   const [warehouse, setWarehouse] = useState(saved?.warehouse || product.warehouses[0] || options.warehouse[0].value)
   const variant = variants.find(v => v.id === variantId) || variants.find(v => v.stock) || variants[0]
-  const stock = variant.stock_by_warehouse[warehouse] || 0
   const label = (group, value) => options[group].find(option => option.value === value)?.label
-  const item = {
-    key: [variant.id, grind, warehouse].join(':'),
-    id, name, variantId: variant.id, weight: variant.weight, grind, warehouse, stock,
-    price: variant.price, image: 'https://wl-it.ru' + product.image,
-    grindLabel: label('grind', grind), warehouseLabel: label('warehouse', warehouse),
-  }
+  const item = makeItem(product, options, variant, grind, warehouse)
   const quantity = items.find(row => row.key === item.key)?.quantity
   const available = remaining(items, item) > 0
   const badges = [

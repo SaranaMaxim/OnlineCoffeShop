@@ -41,7 +41,7 @@ h1 {
   }
 }
 
-main.container:has(.catalog) {
+main.container:has(.catalog, .basket) {
   width: 100%;
   padding: 0;
 }

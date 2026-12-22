@@ -1,15 +1,18 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export function remaining(items, item) {
-  const reserved = items.reduce((sum, row) =>
-    row.variantId === item.variantId && row.warehouse === item.warehouse
-      ? sum + row.quantity : sum, 0)
-  return item.stock - reserved
-}
+import { remaining } from '../utils/cart'
 
 export const useShop = create(persist((set) => ({
   items: [],
+  split: false,
+  giftId: null,
+  setSplit: split => set({ split }),
+  setGift: giftId => set({ giftId }),
+  setItems: items => set(items.length ? { items } : { items, split: false, giftId: null }),
+  select: (key, selected) => set(({ items }) => ({
+    items: items.map(row => key === null || row.key === key ? { ...row, selected } : row),
+  })),
   favorites: [],
   comparison: [],
   toggle: (list, id) => set(state => ({
@@ -21,10 +24,9 @@ export const useShop = create(persist((set) => ({
     if (delta > 0 && remaining(items, item) < delta) return { items }
     const current = items.find(row => row.key === item.key)
     if (!current) return { items: delta > 0 ? [...items, { ...item, quantity: delta }] : items }
-    return {
-      items: items.map(row => row.key === item.key
-        ? { ...item, quantity: current.quantity + delta } : row
-      ).filter(row => row.quantity > 0),
-    }
+    const updated = items.map(row => row.key === item.key
+      ? { ...item, selected: current.selected, quantity: current.quantity + delta } : row
+    ).filter(row => row.quantity > 0)
+    return updated.length ? { items: updated } : { items: [], split: false, giftId: null }
   }),
 }), { name: 'coffee-shop' }))

@@ -26,3 +26,15 @@ export function useProducts(params) {
     gcTime: 0,
   })
 }
+
+// The training API exposes all 100 products in one request, including gift options.
+export function useCartProducts() {
+  return useQuery({
+    queryKey: ['cart-products'],
+    queryFn: async ({ signal }) => {
+      const { data } = await client.get('products', { params: { limit: 100 }, signal })
+      return data.data
+    },
+    staleTime: 0,
+  })
+}
