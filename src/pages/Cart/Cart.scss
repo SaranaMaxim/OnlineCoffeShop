@@ -19,7 +19,7 @@
   button:enabled:hover, select:hover, [aria-pressed=true] { color: var(--green); }
   button:disabled { opacity: .48; cursor: default; }
   label { display: flex; align-items: center; gap: 16px; cursor: pointer; }
-  input {
+  input:where([type=checkbox], [type=radio]) {
     appearance: none;
     flex: none;
     width: 24px;

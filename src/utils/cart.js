@@ -1,6 +1,6 @@
 export const rules = {
   shipping: 200,
-  freeShipping: 3000,
+  freeShipping: 6000,
   giftFrom: 1000,
   dispatchDays: { moscow: 1, 'saint-petersburg': 2, sochi: 3 },
 }

@@ -7,6 +7,9 @@ export const useShop = create(persist((set) => ({
   items: [],
   split: false,
   giftId: null,
+  finishOrder: () => set(({ items }) => ({
+    items: items.filter(item => item.selected === false), split: false, giftId: null,
+  })),
   setSplit: split => set({ split }),
   setGift: giftId => set({ giftId }),
   setItems: items => set(items.length ? { items } : { items, split: false, giftId: null }),

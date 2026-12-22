@@ -17,7 +17,7 @@ test('One shipment uses the latest date and split shipment groups by warehouse',
   const items = [other, row, row]
   assert.deepEqual(totals(items, false).shipments, ['sochi'])
   assert.equal(totals(items, true).shipping, 400)
-  assert.equal(totals([...items, other], true).shipping, 0)
+  assert.equal(totals([...items, { ...other, quantity: 7 }], true).shipping, 0)
   assert.equal(dispatchDate('moscow', new Date(2026, 11, 31)), '01.01.2027')
 })
 

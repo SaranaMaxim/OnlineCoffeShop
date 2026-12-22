@@ -2,10 +2,13 @@ import { Link } from 'react-router-dom'
 
 export default function Success() {
   return (
-    <>
-      <h1>Спасибо за заказ!</h1>
-      <p>Мы свяжемся с вами для уточнения деталей.</p>
-      <Link className="button" to="/">Перейти в каталог</Link>
-    </>
+    <div className="basket">
+      <div className="basket-title"><h1 className="container">Оформление заказа</h1></div>
+      <div className="container empty-cart">
+        <h2>Спасибо за заказ!</h2>
+        <p>Мы свяжемся с вами в ближайшее время.</p>
+        <Link className="button" to="/">Перейти в каталог</Link>
+      </div>
+    </div>
   )
 }

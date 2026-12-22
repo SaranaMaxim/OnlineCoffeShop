@@ -66,7 +66,7 @@ function CartContent({ products, options }) {
             {selected.length ? <div>
               {split ? 'Отправка по готовности' : 'Отправка одним заказом'}: {summary.shipments.map(w => dispatchDate(w)).join(', ')}.
             </div> : <div>Выберите товары для расчёта доставки.</div>}
-            Доставка — {money(rules.shipping)} за отправление, бесплатно от {money(rules.freeShipping)}.
+            Доставка — {money(rules.shipping)} за отправление, в основной зоне бесплатно от {money(rules.freeShipping)}.
             Подарок от {money(rules.giftFrom)}.
           </div>
         </div>
