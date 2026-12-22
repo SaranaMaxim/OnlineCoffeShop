@@ -1,0 +1,17 @@
+.quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #ededed;
+  min-width: 115px;
+
+  button {
+    background: transparent;
+    border: 0;
+    height: 44px;
+    flex: 1;
+    cursor: pointer;
+
+    &:disabled { cursor: default; opacity: .4; }
+  }
+}

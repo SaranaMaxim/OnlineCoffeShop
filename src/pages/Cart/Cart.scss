@@ -1,0 +1,12 @@
+.cart-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  margin-top: 16px;
+  background: white;
+  border-radius: 16px;
+  img { object-fit: contain; }
+  > div:first-of-type { flex: 1 1 200px; }
+}

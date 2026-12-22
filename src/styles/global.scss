@@ -40,3 +40,8 @@ h1 {
     background: #006955;
   }
 }
+
+main.container:has(.catalog) {
+  width: 100%;
+  padding: 0;
+}

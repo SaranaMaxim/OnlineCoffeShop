@@ -1,9 +1,11 @@
+import { useShop } from '../../store/shop'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import '@fontsource/yanone-kaffeesatz/400.css'
 import logo from '../../assets/logo.svg'
 import styles from './Header.module.scss'
 
-export default function Header({ cartCount = 0 }) {
+export default function Header() {
+  const cartCount = useShop(state => state.items.reduce((sum, item) => sum + item.quantity, 0))
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const query = params.get('q') ?? ''
@@ -11,7 +13,11 @@ export default function Header({ cartCount = 0 }) {
   function handleSearch(event) {
     event.preventDefault()
     const q = event.currentTarget.elements.q.value.trim()
-    navigate(q ? '/?' + new URLSearchParams({ q }) : '/')
+    const next = new URLSearchParams(params)
+    next.delete('page')
+    if (q) next.set('q', q)
+    else next.delete('q')
+    navigate({ pathname: '/', search: next.toString() })
   }
 
   return (
